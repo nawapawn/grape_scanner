@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf9ff" />
+  <meta name="theme-color" content="#f8f6fc" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -11,14 +11,12 @@
   <title>สแกนใบองุ่น AI</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1VL6noASUdCxV0qsL4K4vnYnu9kca4EHI" />
-  <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1VL6noASUdCxV0qsL4K4vnYnu9kca4EHI" />
-  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1VL6noASUdCxV0qsL4K4vnYnu9kca4EHI" />
+  <link rel="icon" type="image/svg+xml" href="assets/grape-leaf-mark.svg" />
 
   <!-- Typography and model assets -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- TensorFlow.js + Teachable Machine SDK -->
   <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
@@ -64,7 +62,7 @@
 
     <!-- Main Container (Centered, Non-fullscreen, Responsive Grid) -->
     <main class="app-container">
-      <div class="page-heading"><div class="heading-copy"><p class="eyebrow">VINEYARD INTELLIGENCE</p><h1>วินิจฉัยสุขภาพใบองุ่น</h1><p class="heading-desc">สแกนใบองุ่นเพื่อดูอาการและคำแนะนำจาก AI</p></div><div class="heading-chip"><span class="online-dot"></span> AI พร้อมใช้งาน</div></div>
+      <section class="page-heading" aria-labelledby="page-title"><div class="heading-copy"><h1 id="page-title">วินิจฉัยสุขภาพใบองุ่น</h1><p class="heading-desc">สแกนใบองุ่นเพื่อประเมินความเสี่ยงโรคและรับคำแนะนำจาก AI</p><div class="heading-actions"><button id="hero-start-scan" type="button" class="hero-action hero-action-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>เริ่มสแกนใบองุ่น</button><button type="button" class="hero-action hero-action-secondary" onclick="document.getElementById('nav-btn-samples').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>คลังโรค</button></div></div></section>
       <div class="main-layout">
 
         <!-- ====================================================

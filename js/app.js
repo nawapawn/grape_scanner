@@ -42,6 +42,7 @@ class GrapeScannerApp {
       canvas:        document.getElementById("snapshot-canvas"),
       standby:       document.getElementById("camera-standby"),
       btnStartCamera:document.getElementById("btn-start-camera"),
+      heroStartScan: document.getElementById("hero-start-scan"),
 
       // Reticle & Overlay
       reticleOverlay:document.getElementById("reticle-overlay"),
@@ -1083,6 +1084,14 @@ class GrapeScannerApp {
     // Top bar
     this.dom.mascotIcon?.addEventListener("click", () => this.cycleMascotTip());
     this.dom.torchBtn?.addEventListener("click", () => this.toggleTorch());
+    this.dom.heroStartScan?.addEventListener("click", () => {
+      this.switchTab("camera");
+      if (this.camera.isStreaming) {
+        document.querySelector(".viewfinder-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      this.startRearCamera();
+    });
 
     // Navigation tabs
     this.dom.navButtons.camera?.addEventListener("click",  () => this.switchTab("camera"));
