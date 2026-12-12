@@ -18,7 +18,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-900 text-white",
     badgeStyle: "bg-rose-50 text-rose-700 border-rose-200",
     driveFileId: "1haAYHy1nlXCR4XIlq70eFT_Gn-esGvDP",
-    imageSrc: "assets/diseases/anthracnose.jpg",
+    imageSrc: "assets/diseases/anthracnose.webp",
     isHealthy: false,
     symptoms: "จุดแผลกลมสีน้ำตาลไหม้ ขอบเข้มคล้ายตานก (Bird's eye) กึ่งกลางแผลแห้งกรอบและฉีกขาดง่าย",
     guidance: {
@@ -40,7 +40,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-800 text-white",
     badgeStyle: "bg-amber-50 text-amber-700 border-amber-200",
     driveFileId: "1m4tmfTp9KwvYAJxlfxQmSDR97QlcagEY",
-    imageSrc: "assets/diseases/brownspot.jpg",
+    imageSrc: "assets/diseases/brownspot.webp",
     isHealthy: false,
     symptoms: "แผลจุดสีน้ำตาลเข้ม กระจายตามแนวเส้นใบ มีวงสีเหลืองจางๆ ล้อมรอบขอบแผล",
     guidance: {
@@ -62,7 +62,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-800 text-white",
     badgeStyle: "bg-yellow-50 text-yellow-800 border-yellow-200",
     driveFileId: "1B5yzfc1su7p2wVnWOAwgTw-qvWwe7ytw",
-    imageSrc: "assets/diseases/downymildew.jpg",
+    imageSrc: "assets/diseases/downymildew.webp",
     isHealthy: false,
     symptoms: "ด้านบนใบมีรอยด่างเหลืองคล้ายหยดน้ำมัน (Oil spot) ด้านใต้ใบมีเส้นใยราสีขาวอมเทาฟู",
     guidance: {
@@ -84,7 +84,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-800 text-white",
     badgeStyle: "bg-orange-50 text-orange-700 border-orange-200",
     driveFileId: "1ntEN-t330_CZMI1Ty5D-fz9PQbtZIDnJ",
-    imageSrc: "assets/diseases/mites.jpg",
+    imageSrc: "assets/diseases/mites.webp",
     isHealthy: false,
     symptoms: "ผิวใบปูดนูนเป็นปุ่มปม ใต้ใบมีคราบฝ้าสีสนิมหรือน้ำตาลไหม้ ขอบใบหงิกงอ แคะแกร็น",
     guidance: {
@@ -106,7 +106,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-emerald-700 text-white",
     badgeStyle: "bg-emerald-50 text-emerald-700 border-emerald-200",
     driveFileId: "1Piqmcxafg5_JHsSuxXa8kEwbO_ljJN9L",
-    imageSrc: "assets/grape-leaf-camera.jpg",
+    imageSrc: "assets/grape-leaf-camera.webp",
     isHealthy: true,
     symptoms: "แผ่นใบเรียบ สีเขียวสม่ำเสมอ เส้นใบแข็งแรง คมชัด ไร้รอยแผลหรือคราบรา",
     guidance: {
@@ -128,7 +128,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-800 text-white",
     badgeStyle: "bg-slate-100 text-slate-700 border-slate-300",
     driveFileId: "1kpIutlLZXf5Hv3wLzA9w5qeHouGavs-R",
-    imageSrc: "assets/diseases/powdery.jpg",
+    imageSrc: "assets/diseases/powdery.webp",
     isHealthy: false,
     symptoms: "มีผงสปอร์สีขาวหรือเทาคล้ายผงแป้งเคลือบกระจายบนผิวใบ ใบแห้งกระด้าง ขอบม้วนงอ",
     guidance: {
@@ -150,7 +150,7 @@ const DISEASE_DATABASE = {
     tagStyle: "bg-slate-800 text-white",
     badgeStyle: "bg-stone-100 text-stone-700 border-stone-300",
     driveFileId: "1b1uIb_tAvNyd1QQLkeZg21uomazbJyfQ",
-    imageSrc: "assets/diseases/shothole.jpg",
+    imageSrc: "assets/diseases/shothole.webp",
     isHealthy: false,
     symptoms: "กึ่งกลางแผลแห้งตายและหลุดร่วง เกิดเป็นรูพรุนกลมกระจายทั่วใบคล้ายรอยกระสุนปืนลูกซอง",
     guidance: {

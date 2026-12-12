@@ -7,11 +7,15 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/grape-app-icon-180.png" />
+  <link rel="preload" as="image" href="assets/vineyard-header.webp" fetchpriority="high" />
   <meta name="description" content="ระบบ AI วิเคราะห์โรคใบองุ่น 7 ชนิด ด้วยกล้องหลังมือถือแบบ Real-time" />
   <title>สแกนใบองุ่น AI</title>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="assets/grape-leaf-mark.svg" />
+  <!-- App icon -->
+  <link rel="icon" type="image/webp" sizes="192x192" href="assets/grape-app-icon-192.webp" />
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/grape-app-icon-180.png" />
 
   <!-- Typography and model assets -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +34,7 @@
   <div id="app">
 
     <aside class="app-sidebar" aria-label="เมนูหลัก">
-      <a class="sidebar-brand" href="#top-bar" aria-label="Grape Scanner AI หน้าหลัก"><img class="grape-mark" src="assets/grape-leaf-mark.svg" alt="" /><span><b>Grape</b><small>Scanner AI</small></span></a>
+      <a class="sidebar-brand" href="#top-bar" aria-label="Grape Scanner AI หน้าหลัก"><img class="grape-mark" src="assets/grape-app-icon-192.webp" alt="" /><span><b>Grape</b><small>Scanner AI</small></span></a>
       <div class="sidebar-label">เมนูหลัก</div>
       <button class="side-link is-active" data-tab="camera" aria-current="page" onclick="document.getElementById('nav-btn-camera').click()"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg></span> สแกนใบองุ่น</button>
       <button class="side-link" data-tab="samples" onclick="document.getElementById('nav-btn-samples').click()"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></span> คลังโรค 7 ชนิด</button>
@@ -41,7 +45,7 @@
     <!-- Top Navigation Bar -->
     <header id="top-bar">
       <div class="top-bar-inner">
-        <div class="topbar-context"><span class="context-label">VINEYARD</span><span class="context-divider"></span><span>Grape Scanner AI</span></div>
+        <div class="topbar-context" aria-label="Grape Scanner AI"><span>Grape Scanner AI</span></div>
 
         <!-- Right Actions: AI Status Pill & Torch Button -->
         <div class="top-bar-actions">
@@ -62,7 +66,7 @@
 
     <!-- Main Container (Centered, Non-fullscreen, Responsive Grid) -->
     <main class="app-container">
-      <section class="page-heading" aria-labelledby="page-title"><div class="heading-copy"><h1 id="page-title">วินิจฉัยสุขภาพใบองุ่น</h1><p class="heading-desc">สแกนใบองุ่นเพื่อประเมินความเสี่ยงโรคและรับคำแนะนำจาก AI</p><div class="heading-actions"><button id="hero-start-scan" type="button" class="hero-action hero-action-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>เริ่มสแกนใบองุ่น</button><button type="button" class="hero-action hero-action-secondary" onclick="document.getElementById('nav-btn-samples').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>คลังโรค</button></div></div></section>
+      <section class="page-heading" aria-labelledby="page-title"><div class="heading-copy"><h1 id="page-title">วินิจฉัยสุขภาพใบองุ่น</h1><p class="heading-desc">สแกนใบองุ่นเพื่อประเมินความเสี่ยงโรคและรับคำแนะนำจาก AI</p><div class="heading-actions"><button id="hero-start-scan" type="button" class="hero-action hero-action-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>เริ่มสแกนใบองุ่น</button><button id="hero-open-samples" type="button" class="hero-action hero-action-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>คลังโรค</button></div></div></section>
       <div class="main-layout">
 
         <!-- ====================================================
@@ -108,6 +112,10 @@
               <span class="dot-live"></span>
               <span id="mode-badge-text">สแกนสด</span>
             </div>
+            <button id="btn-stop-camera" type="button" aria-label="ปิดกล้อง" title="ปิดกล้อง">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <span>ปิดกล้อง</span>
+            </button>
           </div><!-- /viewfinder-card -->
 
           <!-- Dedicated Camera Controls Toolbar (Clean, Spaced, Non-overlapping) -->
@@ -181,7 +189,7 @@
             <div id="panel-camera" class="sheet-panel active" role="tabpanel" aria-labelledby="nav-btn-camera">
               <!-- Primary Diagnosis Header Card -->
               <div class="result-card">
-                <img id="diagnosis-leaf-img" class="diagnosis-leaf-img" src="assets/grape-leaf-camera.jpg" alt="ใบองุ่นตัวอย่างสำหรับผลวินิจฉัย" />
+                <img id="diagnosis-leaf-img" class="diagnosis-leaf-img" src="assets/grape-leaf-camera.webp" alt="ใบองุ่นตัวอย่างสำหรับผลวินิจฉัย" />
                 <div class="result-header">
                   <div class="result-lead">
                     <span class="result-eyebrow">ผลการวินิจฉัย</span>
@@ -354,7 +362,7 @@
         </button>
 
         <div class="lightbox-img-pane">
-          <img id="lightbox-img" src="assets/grape-leaf-camera.jpg" alt="ภาพขยายตัวอย่างใบองุ่น" />
+          <img id="lightbox-img" src="assets/grape-leaf-camera.webp" alt="ภาพขยายตัวอย่างใบองุ่น" />
           <div class="lightbox-zoom-hint">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />

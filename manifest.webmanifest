@@ -1,0 +1,25 @@
+{
+  "name": "Grape Scanner AI",
+  "short_name": "Grape Scanner",
+  "description": "ระบบ AI วิเคราะห์โรคใบองุ่น 7 ชนิด",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6fc",
+  "theme_color": "#f8f6fc",
+  "icons": [
+    {
+      "src": "assets/grape-app-icon-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/grape-app-icon-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

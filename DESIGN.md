@@ -38,4 +38,4 @@ Typography uses Google Sans where installed, Noto Sans Thai for Thai glyphs, and
 
 ## Asset notes
 
-`assets/grape-leaf-camera.jpg` and `assets/vineyard-header.jpg` are generated photo-style images compressed as JPEG. `assets/diseases/` contains local disease sample photography. `assets/grape-leaf-mark.svg` is the scalable vector brand mark and favicon. The TensorFlow.js / Teachable Machine model remains an external dependency.
+Photo backgrounds and disease samples are served as WebP from `assets/` for smaller downloads. App icons use compact WebP variants for browsers and installable app metadata, plus a 180px PNG for Apple touch icons. The TensorFlow.js / Teachable Machine model remains an external dependency.

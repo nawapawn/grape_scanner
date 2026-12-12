@@ -43,6 +43,8 @@ class GrapeScannerApp {
       standby:       document.getElementById("camera-standby"),
       btnStartCamera:document.getElementById("btn-start-camera"),
       heroStartScan: document.getElementById("hero-start-scan"),
+      heroOpenSamples: document.getElementById("hero-open-samples"),
+      btnStopCamera: document.getElementById("btn-stop-camera"),
 
       // Reticle & Overlay
       reticleOverlay:document.getElementById("reticle-overlay"),
@@ -294,6 +296,7 @@ class GrapeScannerApp {
       this.dom.video.style.display          = "block";
       this.dom.reticleOverlay.classList.add("visible");
       this.dom.modeBadge.classList.add("visible");
+      this.dom.btnStopCamera.classList.add("visible");
       this.dom.modeBadgeText.textContent    = "สแกนสด";
 
       this.dom.btnShutter.disabled          = false;
@@ -320,6 +323,39 @@ class GrapeScannerApp {
         ลองใหม่อีกครั้ง`;
       this.showToast(err.message || "ไม่สามารถเปิดกล้องได้ ตรวจสอบสิทธิ์การเข้าถึง");
     }
+  }
+
+  /** ปิดกล้องและคืนหน้าจอรอเริ่มสแกน */
+  stopRearCamera() {
+    this.ai.stopLoop();
+    this.camera.stopCamera();
+    this.isLiveScanning = false;
+    this.isFrozen = false;
+
+    this.dom.video.style.display = "none";
+    this.dom.canvas.style.display = "none";
+    this.dom.standby.style.display = "flex";
+    this.dom.reticleOverlay.classList.remove("visible");
+    this.dom.modeBadge.classList.remove("visible");
+    this.dom.btnStopCamera.classList.remove("visible");
+    this.dom.scannerLaser.style.display = "";
+    this.dom.btnShutter.disabled = true;
+    this.dom.btnShutter.classList.remove("frozen");
+    this.dom.btnStreamToggle.disabled = true;
+    this.dom.btnStreamToggle.classList.remove("stream-on");
+    this.dom.torchBtn?.classList.add("hidden");
+    this.dom.torchBtn?.classList.remove("torch-on");
+    this.dom.shutterCore.innerHTML = `
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+      </svg>`;
+    this.dom.btnStartCamera.disabled = false;
+    this.dom.btnStartCamera.innerHTML = `
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg><span>เปิดกล้องตรวจวิเคราะห์</span>`;
+    this.showToast("ปิดกล้องแล้ว");
   }
 
   /**
@@ -898,9 +934,10 @@ class GrapeScannerApp {
           <!-- Interactive Leaf Image Container -->
           <div class="sample-img-container" data-action="open-lightbox" data-disease-id="${disease.id}" role="button" tabindex="0" title="แตะเพื่อซูมดูรอยโรคใบองุ่น">
             <img id="sample-img-${disease.id}"
-                 src="${disease.imageSrc || "assets/grape-leaf-camera.jpg"}"
+                 src="${disease.imageSrc || "assets/grape-leaf-camera.webp"}"
                  alt="${disease.nameEn} leaf sample"
                  loading="lazy"
+                 decoding="async"
                  onerror="window.__grapeApp?.handleImageFallback(this)" />
             <div class="sample-img-gradient"></div>
             <span class="sample-eng-tag tag-${disease.id}">${disease.nameEn}</span>
@@ -961,7 +998,7 @@ class GrapeScannerApp {
     if (!gallery) return;
     gallery.innerHTML = DISEASE_LIST.map((disease) => `
       <button class="quick-disease" type="button" data-tab="samples" aria-label="เปิดคลังความรู้: ${disease.nameTh}">
-        <img src="${disease.imageSrc || "assets/grape-leaf-camera.jpg"}" alt="" loading="lazy" decoding="async" onerror="window.__grapeApp?.handleImageFallback(this)" />
+        <img src="${disease.imageSrc || "assets/grape-leaf-camera.webp"}" alt="" loading="lazy" decoding="async" onerror="window.__grapeApp?.handleImageFallback(this)" />
         <span>${disease.nameTh}</span>
       </button>
     `).join("");
@@ -982,7 +1019,7 @@ class GrapeScannerApp {
     if (this.dom.lightboxImg) {
       this.dom.lightboxImg.dataset.retried = "";
       this.dom.lightboxImg.onerror = () => this.handleImageFallback(this.dom.lightboxImg);
-      this.dom.lightboxImg.src = disease.imageSrc || "assets/grape-leaf-camera.jpg";
+      this.dom.lightboxImg.src = disease.imageSrc || "assets/grape-leaf-camera.webp";
       this.dom.lightboxImg.alt = `${disease.nameTh} (${disease.nameEn})`;
     }
     if (this.dom.lightboxNum) {
@@ -1044,7 +1081,7 @@ class GrapeScannerApp {
     if (!imgEl.dataset.retried) {
       imgEl.dataset.retried = "true";
       imgEl.onerror = null;
-      imgEl.src = "assets/grape-leaf-camera.jpg";
+      imgEl.src = "assets/grape-leaf-camera.webp";
     }
   }
 
@@ -1086,12 +1123,17 @@ class GrapeScannerApp {
     this.dom.torchBtn?.addEventListener("click", () => this.toggleTorch());
     this.dom.heroStartScan?.addEventListener("click", () => {
       this.switchTab("camera");
+      document.querySelector(".viewfinder-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
       if (this.camera.isStreaming) {
-        document.querySelector(".viewfinder-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       this.startRearCamera();
     });
+    this.dom.heroOpenSamples?.addEventListener("click", () => {
+      this.switchTab("samples");
+      document.getElementById("panel-samples")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    this.dom.btnStopCamera?.addEventListener("click", () => this.stopRearCamera());
 
     // Navigation tabs
     this.dom.navButtons.camera?.addEventListener("click",  () => this.switchTab("camera"));
