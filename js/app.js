@@ -616,9 +616,10 @@ class GrapeScannerApp {
     const prob = topPrediction.probability;
     const dId  = disease?.id || (topPrediction.isHealthy ? "normal" : "disease");
 
-    if (this.dom.diagnosisLeafImg && disease?.driveFileId) {
-      this.dom.diagnosisLeafImg.onerror = () => this.handleImageFallback(this.dom.diagnosisLeafImg, disease.driveFileId, dId);
-      this.dom.diagnosisLeafImg.src = `https://lh3.googleusercontent.com/d/${disease.driveFileId}`;
+    if (this.dom.diagnosisLeafImg && disease?.imageSrc) {
+      this.dom.diagnosisLeafImg.dataset.retried = "";
+      this.dom.diagnosisLeafImg.onerror = () => this.handleImageFallback(this.dom.diagnosisLeafImg);
+      this.dom.diagnosisLeafImg.src = disease.imageSrc;
       this.dom.diagnosisLeafImg.alt = `ภาพตัวอย่าง${disease.nameTh || "โรคบนใบองุ่น"}`;
     }
 
@@ -896,11 +897,10 @@ class GrapeScannerApp {
           <!-- Interactive Leaf Image Container -->
           <div class="sample-img-container" data-action="open-lightbox" data-disease-id="${disease.id}" role="button" tabindex="0" title="แตะเพื่อซูมดูรอยโรคใบองุ่น">
             <img id="sample-img-${disease.id}"
-                 src="https://lh3.googleusercontent.com/d/${disease.driveFileId}"
+                 src="${disease.imageSrc || "assets/grape-leaf-camera.jpg"}"
                  alt="${disease.nameEn} leaf sample"
-                 crossorigin="anonymous"
                  loading="lazy"
-                 onerror="window.__grapeApp?.handleImageFallback(this, '${disease.driveFileId}', '${disease.id}')" />
+                 onerror="window.__grapeApp?.handleImageFallback(this)" />
             <div class="sample-img-gradient"></div>
             <span class="sample-eng-tag tag-${disease.id}">${disease.nameEn}</span>
             <div class="sample-zoom-trigger">
@@ -960,7 +960,7 @@ class GrapeScannerApp {
     if (!gallery) return;
     gallery.innerHTML = DISEASE_LIST.map((disease) => `
       <button class="quick-disease" type="button" data-tab="samples" aria-label="เปิดคลังความรู้: ${disease.nameTh}">
-        <img src="https://lh3.googleusercontent.com/d/${disease.driveFileId}" alt="" loading="lazy" decoding="async" onerror="window.__grapeApp?.handleImageFallback(this, '${disease.driveFileId}', '${disease.id}')" />
+        <img src="${disease.imageSrc || "assets/grape-leaf-camera.jpg"}" alt="" loading="lazy" decoding="async" onerror="window.__grapeApp?.handleImageFallback(this)" />
         <span>${disease.nameTh}</span>
       </button>
     `).join("");
@@ -979,7 +979,9 @@ class GrapeScannerApp {
     this._triggerHaptic();
 
     if (this.dom.lightboxImg) {
-      this.dom.lightboxImg.src = `https://lh3.googleusercontent.com/d/${disease.driveFileId}`;
+      this.dom.lightboxImg.dataset.retried = "";
+      this.dom.lightboxImg.onerror = () => this.handleImageFallback(this.dom.lightboxImg);
+      this.dom.lightboxImg.src = disease.imageSrc || "assets/grape-leaf-camera.jpg";
       this.dom.lightboxImg.alt = `${disease.nameTh} (${disease.nameEn})`;
     }
     if (this.dom.lightboxNum) {
@@ -1035,12 +1037,13 @@ class GrapeScannerApp {
   }
 
   /**
-   * Fallback รูปภาพจาก Google Drive (กรณี URL ตรงถูกบล็อก)
+   * ใช้ภาพใบองุ่นในเครื่องเป็น fallback เมื่อรูปประกอบโหลดไม่สำเร็จ
    */
-  handleImageFallback(imgEl, fileId, diseaseId) {
+  handleImageFallback(imgEl) {
     if (!imgEl.dataset.retried) {
       imgEl.dataset.retried = "true";
-      imgEl.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+      imgEl.onerror = null;
+      imgEl.src = "assets/grape-leaf-camera.jpg";
     }
   }
 

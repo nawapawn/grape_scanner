@@ -39,4 +39,4 @@ Typography uses Prompt for Thai UI and Inter as its Latin companion. Cards use a
 
 ## Asset notes
 
-`assets/grape-leaf-camera.jpg` and `assets/vineyard-header.jpg` are generated photo-style images compressed as JPEG for delivery size. `assets/grape-leaf-mark.svg` is the scalable vector brand mark. Model and disease sample imagery may load from external services.
+`assets/grape-leaf-camera.jpg` and `assets/vineyard-header.jpg` are generated photo-style images compressed as JPEG for delivery size. `assets/diseases/` contains local disease sample photography, and `assets/grape-leaf-mark.svg` is the scalable vector brand mark. The model loads from Teachable Machine.
