@@ -74,6 +74,7 @@ class GrapeScannerApp {
       agronomyAdviceText: document.getElementById("agronomy-advice-text"),
       recordPlotInput:    document.getElementById("record-plot-input"),
       btnSaveRecord:      document.getElementById("btn-save-record"),
+      diagnosisLeafImg:   document.getElementById("diagnosis-leaf-img"),
 
       // Panel: Samples (สารานุกรม 7 โรค)
       samplesGrid:         document.getElementById("drive-samples-grid"),
@@ -81,6 +82,7 @@ class GrapeScannerApp {
       btnClearSearch:      document.getElementById("btn-clear-search"),
       samplesFilterPills:  document.getElementById("samples-filter-pills"),
       samplesCounter:      document.getElementById("samples-counter"),
+      quickGallery:        document.getElementById("quick-disease-gallery"),
 
       // Lightbox Modal สำหรับขยายภาพตัวอย่าง
       sampleLightboxModal:    document.getElementById("sample-lightbox-modal"),
@@ -124,6 +126,7 @@ class GrapeScannerApp {
    */
   async init() {
     this._renderSampleCards();
+    this._renderQuickGallery();
     this._bindEventListeners();
     this._setupBottomSheetSwipe();
     this._updateHistoryBadge();
@@ -175,6 +178,13 @@ class GrapeScannerApp {
   switchTab(tabId) {
     if (this.currentTab === tabId) return;
     this.currentTab = tabId;
+
+    document.querySelectorAll(".side-link[data-tab]").forEach((link) => {
+      const isActive = link.dataset.tab === tabId;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
 
     // อัปเดต tab buttons
     Object.entries(this.dom.navButtons).forEach(([id, btn]) => {
@@ -606,6 +616,12 @@ class GrapeScannerApp {
     const prob = topPrediction.probability;
     const dId  = disease?.id || (topPrediction.isHealthy ? "normal" : "disease");
 
+    if (this.dom.diagnosisLeafImg && disease?.driveFileId) {
+      this.dom.diagnosisLeafImg.onerror = () => this.handleImageFallback(this.dom.diagnosisLeafImg, disease.driveFileId, dId);
+      this.dom.diagnosisLeafImg.src = `https://lh3.googleusercontent.com/d/${disease.driveFileId}`;
+      this.dom.diagnosisLeafImg.alt = `ภาพตัวอย่าง${disease.nameTh || "โรคบนใบองุ่น"}`;
+    }
+
     // 1. ผลลัพธ์หลัก — แสดงชื่อโรคและ % ด้วยสีประจำโรค
     this.dom.leadingClassName.textContent = disease.nameTh || topPrediction.className;
     this.dom.leadingClassName.className   = `name-${dId}`;
@@ -937,6 +953,20 @@ class GrapeScannerApp {
         </article>
       `;
     }).join("");
+  }
+
+  _renderQuickGallery() {
+    const gallery = this.dom.quickGallery;
+    if (!gallery) return;
+    gallery.innerHTML = DISEASE_LIST.map((disease) => `
+      <button class="quick-disease" type="button" data-tab="samples" aria-label="เปิดคลังความรู้: ${disease.nameTh}">
+        <img src="https://lh3.googleusercontent.com/d/${disease.driveFileId}" alt="" loading="lazy" decoding="async" onerror="window.__grapeApp?.handleImageFallback(this, '${disease.driveFileId}', '${disease.id}')" />
+        <span>${disease.nameTh}</span>
+      </button>
+    `).join("");
+    gallery.querySelectorAll(".quick-disease").forEach((button) => {
+      button.addEventListener("click", () => this.switchTab("samples"));
+    });
   }
 
   /**
